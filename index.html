@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="A polished, installable Snake game PWA with neon visuals and offline support." />
+  <meta name="theme-color" content="#0a0a1a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Snake — Neon PWA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Header / Score Bar ===== -->
+  <header id="header">
+    <div class="score-group">
+      <span class="label">Score</span>
+      <span id="score" class="value">0</span>
+    </div>
+    <h1 id="title">SNAKE</h1>
+    <div class="score-group">
+      <span class="label">Best</span>
+      <span id="highScore" class="value">0</span>
+    </div>
+  </header>
+
+  <!-- ===== Game Canvas ===== -->
+  <main id="gameArea">
+    <canvas id="canvas"></canvas>
+
+    <!-- Pause Overlay -->
+    <div id="pauseOverlay" class="overlay hidden">
+      <div class="overlay-content">
+        <h2>⏸ Paused</h2>
+        <p>Press <kbd>Space</kbd> or tap to resume</p>
+        <button id="resumeBtn" class="btn">Resume</button>
+      </div>
+    </div>
+
+    <!-- Game-Over Overlay -->
+    <div id="gameOverOverlay" class="overlay hidden">
+      <div class="overlay-content">
+        <h2>Game Over</h2>
+        <p>Your score: <span id="finalScore">0</span></p>
+        <p id="newHighLabel" class="hidden neon-text">🏆 New High Score!</p>
+        <button id="restartBtn" class="btn">Play Again</button>
+      </div>
+    </div>
+
+    <!-- Start Overlay -->
+    <div id="startOverlay" class="overlay">
+      <div class="overlay-content">
+        <h2 class="neon-text">SNAKE</h2>
+        <p>Arrow keys / WASD / Swipe to move</p>
+        <button id="startBtn" class="btn pulse">Start Game</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== On-Screen Mobile Controls ===== -->
+  <nav id="mobileControls" aria-label="Mobile directional controls">
+    <div class="dpad">
+      <button class="dpad-btn" data-dir="up" aria-label="Up">▲</button>
+      <div class="dpad-row">
+        <button class="dpad-btn" data-dir="left" aria-label="Left">◀</button>
+        <button class="dpad-btn center" disabled aria-hidden="true"></button>
+        <button class="dpad-btn" data-dir="right" aria-label="Right">▶</button>
+      </div>
+      <button class="dpad-btn" data-dir="down" aria-label="Down">▼</button>
+    </div>
+    <button id="pauseBtnMobile" class="btn btn-small">⏸ Pause</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
